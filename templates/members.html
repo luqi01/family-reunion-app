@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registered Members</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+<h1>Registered Members</h1>
+<p><a href="/export">Download CSV</a></p>
+<ul>
+{% for m in members %}
+<li>{{ m.first_name }} {{ m.last_name }} — {{ m.email or 'no email' }} — {{ m.phone or 'no phone' }}</li>
+{% else %}
+<li>No registrations yet.</li>
+{% endfor %}
+</ul>
+<p><a href="/">Back</a></p>
+</div>
+</body>
+</html>
